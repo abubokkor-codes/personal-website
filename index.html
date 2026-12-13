@@ -1,343 +1,1364 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="The personal portfolio of Abu Bokkor Siddik — student, science and technology enthusiast, and aspiring developer.">
-  <title>Abu Bokkor Siddik | Personal Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <style>
-:root{
-  --bg:#f5f1e9;--surface:#fffdf8;--surface2:#eee8dc;--text:#202820;
-  --muted:#687166;--line:rgba(32,40,32,.15);--accent:#d65b3b;--accent2:#315b48;
-  --shadow:0 18px 45px rgba(37,43,34,.08)
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171d19">
+<meta name="description" content="Personal portfolio of Abu Bokkor Siddik">
+<title>Abu Bokkor Siddik | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+  --bg:#f5f1e9;
+  --surface:#fffdf8;
+  --surface2:#eee8dc;
+  --text:#202820;
+  --muted:#687166;
+  --line:rgba(32,40,32,.15);
+  --accent:#d65b3b;
+  --accent2:#315b48;
 }
-body.dark{
-  --bg:#171d19;--surface:#202923;--surface2:#29342c;--text:#f2eee5;
-  --muted:#b3b9ad;--line:rgba(235,239,224,.15);--accent:#f08a68;--accent2:#a8c4a5;
-  --shadow:0 18px 45px rgba(0,0,0,.22)
+
+body.dark {
+  --bg:#171d19;
+  --surface:#202923;
+  --surface2:#29342c;
+  --text:#f2eee5;
+  --muted:#b3b9ad;
+  --line:rgba(235,239,224,.15);
+  --accent:#f08a68;
+  --accent2:#a8c4a5;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans","Hind Siliguri",sans-serif;line-height:1.7;transition:background .25s,color .25s}
-body.bn{font-family:"Hind Siliguri","DM Sans",sans-serif}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{font:700 23px "Space Grotesk",sans-serif;letter-spacing:-1.4px}
-.brand span{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:21px;color:var(--muted);font-size:12px;font-weight:600}
-.nav-links a,.mobile-nav a{transition:color .2s}
-.nav-links a:hover,.mobile-nav a:hover{color:var(--accent)}
-.actions{display:flex;gap:8px;align-items:center}
-.menu-toggle{display:none}
-.tool{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:9px 13px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700}
-.hero{padding:92px 0 100px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:70px;min-height:600px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
-.dot{width:8px;height:8px;background:var(--accent);border-radius:50%}
-h1{font:700 clamp(48px,7vw,86px)/.99 "Space Grotesk","Hind Siliguri",sans-serif;letter-spacing:-4px;margin:25px 0 22px}
-h1 .gradient{color:var(--accent)}
-.lead{color:var(--muted);font-size:16px;max-width:600px;margin:0 0 30px}
-.cta-row{display:flex;flex-wrap:wrap;gap:11px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:5px;font-weight:700;font-size:12px;border:1px solid var(--line);transition:.2s}
-.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.hero-card{position:relative;justify-self:center;width:min(330px,100%);aspect-ratio:.82;padding:0;background:var(--surface2);border:9px solid var(--surface);box-shadow:16px 16px 0 var(--accent2);transform:rotate(1.5deg)}
-.hero-photo{width:100%;height:100%;object-fit:cover;display:block;background:var(--surface2)}
-.photo-tag{position:absolute;left:-35px;bottom:24px;background:var(--text);color:var(--bg);padding:12px 17px;font-size:11px;transform:rotate(-2deg)}
-.photo-tag strong{display:block;color:inherit;font-size:14px}
-section{padding:76px 0;border-top:1px solid var(--line)}
-.section-head{margin-bottom:30px;max-width:700px}
-.kicker{color:var(--accent);text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:2.2px}
-h2{font:700 clamp(30px,4vw,43px)/1.12 "Space Grotesk","Hind Siliguri",sans-serif;letter-spacing:-1.5px;margin:8px 0}
-.section-desc{color:var(--muted);max-width:650px;margin:8px 0 0;font-size:13px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:29px;box-shadow:none}
-.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.about-copy{color:var(--muted);margin:0;font-size:14px}
-.quick-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fact{padding:17px 15px;border:1px solid var(--line);border-radius:3px;background:transparent}
-.fact strong{display:block;font:700 25px "Space Grotesk";color:var(--accent)}
-.fact span{font-size:11px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:23px;transition:.22s}
-.card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.card-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:3px;background:var(--surface2);color:var(--accent);font-size:16px;margin-bottom:18px}
-.card h3,.explore-card h3{font:700 16px "Space Grotesk","Hind Siliguri",sans-serif;margin:0 0 7px}
-.card p,.explore-card p{color:var(--muted);font-size:12px;margin:0}
-.tag-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
-.tag{font-size:10px;color:var(--accent2);background:var(--surface2);border:1px solid var(--line);padding:5px 9px;border-radius:2px}
-.timeline{position:relative;margin-left:0;border-left:2px solid var(--accent2)}
-.timeline:before{display:none}
-.timeline-item{position:relative;padding:0 0 23px 28px}
-.timeline-item:before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--surface)}
-.timeline-item h3{font-size:14px;margin:0}
-.timeline-item p{font-size:12px;color:var(--muted);margin:3px 0}
-.year{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:1px}
-.project-note{margin-top:16px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface2);color:var(--muted);font-size:11px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gallery figure{margin:0;overflow:hidden;border:1px solid var(--line);background:var(--surface);border-radius:3px}
-.gallery img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .4s}
-.gallery figure:hover img{transform:scale(1.04)}
-.gallery figcaption{padding:11px 13px;color:var(--muted);font-size:11px}
-.contact{display:flex;align-items:center;justify-content:space-between;gap:25px}
-.socials{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
-.social{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--muted);background:transparent;transition:.2s}
-.social:hover{color:#fff;background:var(--accent);border-color:var(--accent);transform:translateY(-3px)}
-.gallery figure.image-missing{min-height:210px;display:grid;place-items:center;background:var(--surface2);color:var(--muted);text-align:center;padding:18px}
-.gallery figure.image-missing img{display:none}
-.gallery figure.image-missing:before{content:"Photo not added yet";font-size:13px}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:11px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-#topBtn{position:fixed;right:20px;bottom:20px;width:43px;height:43px;border:1px solid var(--line);border-radius:50%;background:var(--text);color:var(--bg);display:none;cursor:pointer;z-index:10}
-.reading-progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:50}
-.mobile-nav{display:none}
-.explore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.explore-card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:23px;min-height:190px}
-.explore-card .card-icon{margin-bottom:14px}
-.interest-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.interest{border:1px solid var(--line);background:var(--surface2);border-radius:2px;padding:6px 9px;color:var(--muted);font-size:10px}
-.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.value-item{padding:18px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
-.value-item strong{display:block;margin-bottom:5px;font-size:13px}
-.value-item span{font-size:11px;color:var(--muted)}
-.copy-site{margin-top:18px;display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);background:transparent;color:var(--text);padding:10px 14px;border-radius:4px;font:600 12px inherit;cursor:pointer}
-.copy-status{font-size:12px;color:var(--accent);margin-left:8px}
-[data-en],[data-bn]{transition:opacity .15s}
-@media(max-width:800px){
- .nav-links{display:none}.menu-toggle{display:inline-flex}
- .mobile-nav.open{display:grid;gap:0;padding:0 24px 14px}
- .mobile-nav a{padding:10px 4px;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
- .hero{grid-template-columns:1fr;text-align:center;padding:65px 0 75px;gap:38px;min-height:auto}
- .lead{margin-left:auto;margin-right:auto}.cta-row,.socials{justify-content:center}
- .hero-card{width:230px}.about-grid{grid-template-columns:1fr}
- .cards{grid-template-columns:repeat(2,1fr)}.contact{display:block;text-align:center}
- .explore-grid,.values-grid{grid-template-columns:1fr 1fr}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
-@media(max-width:540px){
- .explore-grid,.values-grid{grid-template-columns:1fr}
- .wrap{width:min(100% - 30px,1120px)}.nav-inner{height:66px}
- .brand{font-size:19px}.hero{padding:55px 0 65px}
- h1{letter-spacing:-2.5px}.cards,.gallery{grid-template-columns:1fr}
- .gallery img{height:235px}.panel{padding:20px}
- .quick-facts{grid-template-columns:1fr 1fr}
- section{padding:55px 0}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:"DM Sans","Hind Siliguri",sans-serif;
+  line-height:1.7;
+  transition:background .25s,color .25s;
+}
+
+body.bn {
+  font-family:"Hind Siliguri","DM Sans",sans-serif;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font:inherit;
+}
+
+.wrap {
+  width:min(1120px,calc(100% - 48px));
+  margin:auto;
+}
+
+/* SCROLL PROGRESS */
+
+.progress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  background:var(--accent);
+  z-index:100;
+}
+
+/* NAVIGATION */
+
+.nav {
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+
+.nav-inner {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  font:700 24px "Space Grotesk",sans-serif;
+  letter-spacing:-1.5px;
+}
+
+.logo span {
+  color:var(--accent);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:21px;
+}
+
+.nav-links a {
+  font-size:12px;
+  color:var(--muted);
+  font-weight:600;
+  transition:.2s;
+}
+
+.nav-links a:hover {
+  color:var(--accent);
+}
+
+.actions {
+  display:flex;
+  gap:8px;
+}
+
+.tool {
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--text);
+  border-radius:30px;
+  padding:9px 14px;
+  cursor:pointer;
+  min-height:40px;
+}
+
+.menu-toggle {
+  display:none;
+}
+
+.mobile-nav {
+  display:none;
+  padding:0 24px 15px;
+}
+
+.mobile-nav a {
+  display:block;
+  padding:10px 0;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+}
+
+/* HERO */
+
+.hero {
+  min-height:610px;
+  padding:90px 0;
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  align-items:center;
+  gap:65px;
+}
+
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--accent2);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.dot {
+  width:9px;
+  height:9px;
+  background:var(--accent);
+  border-radius:50%;
+}
+
+h1 {
+  font:700 clamp(48px,7vw,86px)/1 "Space Grotesk",sans-serif;
+  letter-spacing:-4px;
+  margin:25px 0;
+}
+
+.gradient {
+  color:var(--accent);
+}
+
+.lead {
+  color:var(--muted);
+  font-size:16px;
+  max-width:620px;
+  margin-bottom:30px;
+}
+
+.cta-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 18px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.btn.primary {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+}
+
+.hero-card {
+  position:relative;
+  width:min(370px,100%);
+  aspect-ratio:.82;
+  justify-self:center;
+  border:9px solid var(--surface);
+  background:var(--surface2);
+  box-shadow:16px 16px 0 var(--accent2);
+  transform:rotate(1.5deg);
+}
+
+.hero-photo {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.photo-tag {
+  position:absolute;
+  left:-35px;
+  bottom:25px;
+  padding:12px 18px;
+  background:var(--text);
+  color:var(--bg);
+  transform:rotate(-2deg);
+  font-size:11px;
+  white-space:nowrap;
+}
+
+.photo-tag strong {
+  display:block;
+  font-size:14px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding:75px 0;
+  border-top:1px solid var(--line);
+}
+
+.section-head {
+  margin-bottom:30px;
+  max-width:700px;
+}
+
+.kicker {
+  color:var(--accent);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+h2 {
+  font:700 clamp(30px,4vw,43px)/1.15 "Space Grotesk","Hind Siliguri",sans-serif;
+  letter-spacing:-1.5px;
+  margin:8px 0;
+}
+
+.section-desc {
+  color:var(--muted);
+  font-size:13px;
+  max-width:650px;
+}
+
+.panel {
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:28px;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:18px;
+}
+
+.about-copy {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.quick-facts {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.fact {
+  padding:17px;
+  border:1px solid var(--line);
+  background:var(--surface);
+}
+
+.fact strong {
+  display:block;
+  font:700 25px "Space Grotesk";
+  color:var(--accent);
+}
+
+.fact span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* CARDS */
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:23px;
+  transition:.2s;
+}
+
+.card:hover {
+  transform:translateY(-4px);
+  border-color:var(--accent);
+}
+
+.card-icon {
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  background:var(--surface2);
+  color:var(--accent);
+  margin-bottom:17px;
+  font-size:17px;
+}
+
+.card h3 {
+  font:700 16px "Space Grotesk","Hind Siliguri",sans-serif;
+  margin-bottom:8px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:15px;
+}
+
+.tag {
+  padding:5px 9px;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--accent2);
+  font-size:10px;
+}
+
+/* TIMELINE */
+
+.timeline {
+  border-left:2px solid var(--accent2);
+}
+
+.timeline-item {
+  position:relative;
+  padding:0 0 25px 28px;
+}
+
+.timeline-item:before {
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:7px;
+  width:12px;
+  height:12px;
+  background:var(--accent);
+  border:3px solid var(--bg);
+  border-radius:50%;
+}
+
+.year {
+  color:var(--accent);
+  font-size:11px;
+  font-weight:800;
+}
+
+.timeline-item h3 {
+  font-size:15px;
+}
+
+.timeline-item p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* EXPLORING */
+
+.explore-grid,
+.values-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.explore-card,
+.value-item {
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:22px;
+}
+
+.explore-card h3 {
+  font:700 16px "Space Grotesk","Hind Siliguri",sans-serif;
+  margin-bottom:8px;
+}
+
+.explore-card p,
+.value-item span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* GALLERY */
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.gallery-card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:22px;
+}
+
+.gallery-card i {
+  font-size:25px;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+
+.gallery-card p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* CONTACT */
+
+.socials {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+
+.social {
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--muted);
+  font-size:17px;
+  transition:.2s;
+}
+
+.social:hover {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white;
+  transform:translateY(-3px);
+}
+
+.copy-btn {
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
+  margin-top:23px;
+  padding:12px 17px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  border-radius:4px;
+}
+
+#copyStatus {
+  color:var(--accent);
+  font-size:12px;
+  margin-left:8px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--line);
+  padding:25px 0;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* FIXED BACK TO TOP BUTTON */
+
+#topBtn {
+  display:none;
+  position:fixed;
+  right:22px;
+  bottom:22px;
+
+  width:46px;
+  height:46px;
+  padding:0;
+
+  border:1px solid var(--line);
+  border-radius:50%;
+
+  background:var(--accent);
+  color:#fff;
+
+  align-items:center;
+  justify-content:center;
+
+  font-size:16px;
+  line-height:1;
+  cursor:pointer;
+  z-index:100;
+
+  box-shadow:0 4px 15px rgba(0,0,0,.18);
+  transition:background .2s,transform .2s;
+}
+
+#topBtn i {
+  display:block;
+  font-size:16px;
+  line-height:1;
+  margin:0;
+  padding:0;
+}
+
+#topBtn:hover {
+  background:var(--accent2);
+  transform:translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .nav-links {
+    display:none;
+  }
+
+  .menu-toggle {
+    display:inline-block;
+  }
+
+  .mobile-nav.open {
+    display:block;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    gap:45px;
+    padding:65px 0;
+  }
+
+  .eyebrow,
+  .cta-row {
+    justify-content:center;
+  }
+
+  .lead {
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .hero-card {
+    width:270px;
+  }
+
+  .about-grid {
+    grid-template-columns:1fr;
+  }
+
+  .cards {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px) {
+  .wrap {
+    width:calc(100% - 30px);
+  }
+
+  .nav-inner {
+    height:66px;
+  }
+
+  h1 {
+    font-size:49px;
+    letter-spacing:-2px;
+  }
+
+  .cards,
+  .explore-grid,
+  .values-grid,
+  .gallery {
+    grid-template-columns:1fr;
+  }
+
+  section {
+    padding:55px 0;
+  }
+
+  .panel {
+    padding:21px;
+  }
+
+  .photo-tag {
+    left:-18px;
+  }
+
+  #topBtn {
+    right:16px;
+    bottom:16px;
+    width:44px;
+    height:44px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  * {
+    transition:none!important;
+  }
 }
 </style>
 </head>
-<body>
+
+<body class="dark">
+
+<div class="progress" id="progress"></div>
+
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#home">AB<span>.</span></a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#about" data-en="About" data-bn="পরিচিতি">About</a><a href="#skills" data-en="Skills" data-bn="দক্ষতা">Skills</a><a href="#journey" data-en="Journey" data-bn="যাত্রা">Journey</a><a href="#projects" data-en="Projects" data-bn="প্রজেক্ট">Projects</a><a href="#exploring" data-en="Exploring" data-bn="যা শিখছি">Exploring</a><a href="#gallery" data-en="Gallery" data-bn="গ্যালারি">Gallery</a><a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+
+    <a class="logo" href="#home">AB<span>.</span></a>
+
+    <nav class="nav-links">
+      <a href="#about" data-en="About" data-bn="পরিচিতি">About</a>
+      <a href="#skills" data-en="Skills" data-bn="দক্ষতা">Skills</a>
+      <a href="#journey" data-en="Journey" data-bn="যাত্রা">Journey</a>
+      <a href="#projects" data-en="Projects" data-bn="প্রজেক্ট">Projects</a>
+      <a href="#exploring" data-en="Exploring" data-bn="অনুসন্ধান">Exploring</a>
+      <a href="#gallery" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+      <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
     </nav>
+
     <div class="actions">
-      <button class="tool menu-toggle" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-      <button class="tool" id="langBtn" type="button" aria-label="Change language">বাংলা</button>
-      <button class="tool" id="themeBtn" type="button" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+      <button class="tool menu-toggle" id="menuBtn" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <button class="tool" id="langBtn">বাংলা</button>
+
+      <button class="tool" id="themeBtn" aria-label="Toggle theme">
+        <i class="fa-solid fa-sun"></i>
+      </button>
     </div>
   </div>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#about" data-en="About" data-bn="পরিচিতি">About</a>
+    <a href="#skills" data-en="Skills" data-bn="দক্ষতা">Skills</a>
+    <a href="#journey" data-en="Journey" data-bn="যাত্রা">Journey</a>
+    <a href="#projects" data-en="Projects" data-bn="প্রজেক্ট">Projects</a>
+    <a href="#exploring" data-en="Exploring" data-bn="অনুসন্ধান">Exploring</a>
+    <a href="#gallery" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+    <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+  </nav>
 </header>
+
 <main>
-  <div class="wrap hero" id="home">
-    <div>
-      <div class="eyebrow"><span class="dot"></span><span data-en="STUDENT • SCIENCE • TECHNOLOGY" data-bn="শিক্ষার্থী • বিজ্ঞান • প্রযুক্তি">STUDENT • SCIENCE • TECHNOLOGY</span></div>
-      <h1><span data-en="Hello, I'm" data-bn="হ্যালো, আমি">Hello, I'm</span><br><span class="gradient">Abu Bokkor.</span></h1>
-      <p class="lead" data-en="A student who loves exploring science, technology and creative ideas. I'm learning, building small projects and documenting the journey — one step at a time." data-bn="আমি বিজ্ঞান, প্রযুক্তি ও সৃজনশীল ধারণা নিয়ে জানতে ভালোবাসি। নতুন কিছু শিখছি, ছোট ছোট প্রজেক্ট তৈরি করছি এবং নিজের শেখার যাত্রা ধরে রাখছি—এক ধাপ করে।">A student who loves exploring science, technology and creative ideas. I'm learning, building small projects and documenting the journey — one step at a time.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="#projects"><span data-en="Explore my work" data-bn="আমার কাজ দেখুন">Explore my work</span> <i class="fa-solid fa-arrow-right"></i></a>
-        <a class="btn" href="#contact"><i class="fa-regular fa-paper-plane"></i><span data-en="Get in touch" data-bn="যোগাযোগ করুন">Get in touch</span></a>
-      </div>
+
+<!-- HERO -->
+
+<div class="wrap hero" id="home">
+
+  <div>
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span data-en="STUDENT • SCIENCE • TECHNOLOGY"
+            data-bn="শিক্ষার্থী • বিজ্ঞান • প্রযুক্তি">
+        STUDENT • SCIENCE • TECHNOLOGY
+      </span>
     </div>
-    <div class="hero-card">
-      <img class="hero-photo" src="1780155244877.jpg" alt="Portrait of Abu Bokkor Siddik" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#162c4d,#10182b)'">
-      <div class="photo-tag"><strong>Abu Bokkor Siddik</strong><span data-en="Learning • Creating • Growing" data-bn="শিখছি • তৈরি করছি • এগোচ্ছি">Learning • Creating • Growing</span></div>
+
+    <h1>
+      <span data-en="Hello, I'm" data-bn="হ্যালো, আমি">Hello, I'm</span>
+      <br>
+      <span class="gradient">Abu Bokkor.</span>
+    </h1>
+
+    <p class="lead"
+       data-en="A student who loves exploring science, technology and creative ideas. I'm learning, building small projects and documenting the journey — one step at a time."
+       data-bn="আমি বিজ্ঞান, প্রযুক্তি ও সৃজনশীল ধারণা নিয়ে জানতে ভালোবাসি। নতুন কিছু শিখছি, ছোট ছোট প্রজেক্ট তৈরি করছি এবং নিজের শেখার যাত্রা ধরে রাখছি—এক ধাপ করে।">
+      A student who loves exploring science, technology and creative ideas. I'm learning, building small projects and documenting the journey — one step at a time.
+    </p>
+
+    <div class="cta-row">
+      <a href="#projects" class="btn primary">
+        <span data-en="Explore my work" data-bn="আমার কাজ দেখুন">Explore my work</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+      <a href="#contact" class="btn">
+        <i class="fa-regular fa-paper-plane"></i>
+        <span data-en="Get in touch" data-bn="যোগাযোগ করুন">Get in touch</span>
+      </a>
     </div>
   </div>
-  <section id="about"><div class="wrap">
-    <div class="section-head"><div class="kicker" data-en="A LITTLE INTRO" data-bn="সংক্ষিপ্ত পরিচিতি">A LITTLE INTRO</div><h2 data-en="About me" data-bn="আমার সম্পর্কে">About me</h2><p class="section-desc" data-en="A little about what I enjoy and what keeps me curious." data-bn="আমার আগ্রহ, ভালো লাগা এবং যেসব বিষয় আমাকে নতুন কিছু জানতে উৎসাহ দেয়।">A little about what I enjoy and what keeps me curious.</p></div>
-    <div class="about-grid">
-      <div class="panel"><p class="about-copy" data-en="I'm a student at Rajshahi Cantonment Public School & College, currently studying in the Science group. I enjoy exploring science, technology, programming and AI tools. Outside academics, I like football, music, creative writing and discovering useful ideas. My goal is to keep learning and turn curiosity into meaningful work." data-bn="আমি রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল অ্যান্ড কলেজের বিজ্ঞান বিভাগের একজন শিক্ষার্থী। বিজ্ঞান, প্রযুক্তি, প্রোগ্রামিং এবং AI tools নিয়ে জানতে ভালো লাগে। পড়াশোনার পাশাপাশি ফুটবল, গান, সৃজনশীল লেখা এবং নতুন কিছু আবিষ্কার করতে পছন্দ করি। আমার লক্ষ্য নিয়মিত শেখা এবং কৌতূহলকে অর্থবহ কাজে রূপ দেওয়া।">I'm a student at Rajshahi Cantonment Public School & College, currently studying in the Science group. I enjoy exploring science, technology, programming and AI tools. Outside academics, I like football, music, creative writing and discovering useful ideas. My goal is to keep learning and turn curiosity into meaningful work.</p></div>
-      <div class="quick-facts">
-        <div class="fact"><strong>XI</strong><span data-en="Class • Science" data-bn="একাদশ • বিজ্ঞান">Class • Science</span></div>
-        <div class="fact"><strong>2028</strong><span data-en="HSC Batch" data-bn="এইচএসসি ব্যাচ">HSC Batch</span></div>
-        <div class="fact"><strong>01</strong><span data-en="Curious mind" data-bn="জানার আগ্রহ">Curious mind</span></div>
-        <div class="fact"><strong>∞</strong><span data-en="Things to learn" data-bn="শেখার বিষয়">Things to learn</span></div>
+
+  <div class="hero-card">
+    <img class="hero-photo"
+         src="1780155244877.jpg"
+         alt="Abu Bokkor Siddik">
+
+    <div class="photo-tag">
+      <strong>Abu Bokkor Siddik</strong>
+      <span data-en="Learning • Creating • Growing"
+            data-bn="শিখছি • তৈরি করছি • এগোচ্ছি">
+        Learning • Creating • Growing
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker" data-en="A LITTLE INTRO" data-bn="সংক্ষিপ্ত পরিচিতি">A LITTLE INTRO</div>
+    <h2 data-en="About me" data-bn="আমার সম্পর্কে">About me</h2>
+    <p class="section-desc"
+       data-en="A little about what I enjoy and what keeps me curious."
+       data-bn="আমার আগ্রহ, ভালো লাগা এবং যেসব বিষয় আমাকে নতুন কিছু জানতে উৎসাহ দেয়।">
+      A little about what I enjoy and what keeps me curious.
+    </p>
+  </div>
+
+  <div class="about-grid">
+    <div class="panel">
+      <p class="about-copy"
+         data-en="I'm a student at Rajshahi Cantonment Public School & College, currently studying in the Science group. I enjoy exploring science, technology, programming and AI tools. Outside academics, I like football, music, creative writing and discovering useful ideas. My goal is to keep learning and turn curiosity into meaningful work."
+         data-bn="আমি রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল অ্যান্ড কলেজের বিজ্ঞান বিভাগের একজন শিক্ষার্থী। বিজ্ঞান, প্রযুক্তি, প্রোগ্রামিং এবং AI tools নিয়ে জানতে ভালো লাগে। পড়াশোনার পাশাপাশি ফুটবল, গান, সৃজনশীল লেখা এবং নতুন কিছু আবিষ্কার করতে পছন্দ করি। আমার লক্ষ্য নিয়মিত শেখা এবং কৌতূহলকে অর্থবহ কাজে রূপ দেওয়া।">
+        I'm a student at Rajshahi Cantonment Public School & College, currently studying in the Science group. I enjoy exploring science, technology, programming and AI tools. Outside academics, I like football, music, creative writing and discovering useful ideas. My goal is to keep learning and turn curiosity into meaningful work.
+      </p>
+    </div>
+
+    <div class="quick-facts">
+      <div class="fact">
+        <strong>XI</strong>
+        <span data-en="Class • Science" data-bn="একাদশ • বিজ্ঞান">Class • Science</span>
+      </div>
+
+      <div class="fact">
+        <strong>2028</strong>
+        <span data-en="HSC Batch" data-bn="এইচএসসি ব্যাচ">HSC Batch</span>
+      </div>
+
+      <div class="fact">
+        <strong>01</strong>
+        <span data-en="Curious mind" data-bn="জানার আগ্রহ">Curious mind</span>
+      </div>
+
+      <div class="fact">
+        <strong>∞</strong>
+        <span data-en="Things to learn" data-bn="শেখার বিষয়">Things to learn</span>
       </div>
     </div>
-  </div></section>
-  <section id="skills"><div class="wrap">
-    <div class="section-head"><div class="kicker" data-en="WHAT I'M EXPLORING" data-bn="যা শিখছি">WHAT I'M EXPLORING</div><h2 data-en="Skills & interests" data-bn="দক্ষতা ও আগ্রহ">Skills & interests</h2><p class="section-desc" data-en="My current learning areas. This list will grow as I gain experience." data-bn="বর্তমানে যেসব বিষয়ে শিখছি। অভিজ্ঞতার সঙ্গে তালিকাটি আরও সমৃদ্ধ হবে।">My current learning areas. This list will grow as I gain experience.</p></div>
-    <div class="cards">
-      <article class="card"><div class="card-icon"><i class="fa-brands fa-html5"></i></div><h3 data-en="Web Development" data-bn="ওয়েব ডেভেলপমেন্ট">Web Development</h3><p data-en="Learning the foundations of building websites." data-bn="ওয়েবসাইট তৈরির প্রাথমিক বিষয়গুলো শিখছি।">Learning the foundations of building websites.</p><div class="tag-list"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Basic JavaScript</span></div></article>
-      <article class="card"><div class="card-icon"><i class="fa-solid fa-flask"></i></div><h3 data-en="Science & ICT" data-bn="বিজ্ঞান ও আইসিটি">Science & ICT</h3><p data-en="Exploring scientific concepts and digital technology." data-bn="বিজ্ঞানের ধারণা ও ডিজিটাল প্রযুক্তি সম্পর্কে জানছি।">Exploring scientific concepts and digital technology.</p><div class="tag-list"><span class="tag">Physics</span><span class="tag">Chemistry</span><span class="tag">ICT</span></div></article>
-      <article class="card"><div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3 data-en="AI & Productivity" data-bn="AI ও প্রোডাক্টিভিটি">AI & Productivity</h3><p data-en="Experimenting with AI tools for learning and creativity." data-bn="শেখা ও সৃজনশীল কাজে AI tools ব্যবহার করে দেখছি।">Experimenting with AI tools for learning and creativity.</p><div class="tag-list"><span class="tag">AI Tools</span><span class="tag">Google Workspace</span><span class="tag">MS Office</span></div></article>
-    </div>
-  </div></section>
-  <section id="journey"><div class="wrap">
-    <div class="section-head"><div class="kicker" data-en="THE ROAD SO FAR" data-bn="এ পর্যন্ত যাত্রা">THE ROAD SO FAR</div><h2 data-en="My journey" data-bn="আমার পথচলা">My journey</h2><p class="section-desc" data-en="A simple timeline of my learning journey. Future milestones are goals, not completed achievements." data-bn="আমার শেখার যাত্রার ছোট্ট সময়রেখা। ভবিষ্যতের ধাপগুলো লক্ষ্য, অর্জিত সাফল্য নয়।">A simple timeline of my learning journey. Future milestones are goals, not completed achievements.</p></div>
-    <div class="panel timeline">
-      <div class="timeline-item"><span class="year">2026</span><h3 data-en="College & new beginnings" data-bn="কলেজ জীবন ও নতুন শুরু">College & new beginnings</h3><p data-en="Starting the HSC journey and strengthening my foundations in Science and ICT." data-bn="এইচএসসি যাত্রা শুরু এবং বিজ্ঞান ও আইসিটিতে ভিত্তি মজবুত করার চেষ্টা।">Starting the HSC journey and strengthening my foundations in Science and ICT.</p></div>
-      <div class="timeline-item"><span class="year">2027</span><h3 data-en="Keep learning and building" data-bn="শেখা ও তৈরি করে যাওয়া">Keep learning and building</h3><p data-en="A future goal: improve my coding skills and create more projects." data-bn="ভবিষ্যৎ লক্ষ্য: কোডিং দক্ষতা বাড়ানো এবং আরও প্রজেক্ট তৈরি করা।">A future goal: improve my coding skills and create more projects.</p></div>
-      <div class="timeline-item"><span class="year">2028</span><h3 data-en="HSC milestone" data-bn="এইচএসসি লক্ষ্য">HSC milestone</h3><p data-en="A future academic milestone I'm working towards." data-bn="যে শিক্ষাগত লক্ষ্যের দিকে এগিয়ে যাচ্ছি।">A future academic milestone I'm working towards.</p></div>
-    </div>
-  </div></section>
-  <section id="projects"><div class="wrap">
-    <div class="section-head"><div class="kicker" data-en="THINGS I'VE MADE" data-bn="আমার তৈরি কাজ">THINGS I'VE MADE</div><h2 data-en="Projects" data-bn="প্রজেক্ট">Projects</h2><p class="section-desc" data-en="A showcase for experiments and projects. I'll add more as I build them." data-bn="নিজের তৈরি কাজ ও পরীক্ষা-নিরীক্ষার জায়গা। নতুন কিছু তৈরি হলে এখানে যোগ করব।">A showcase for experiments and projects. I'll add more as I build them.</p></div>
-    <div class="cards">
-      <article class="card"><div class="card-icon"><i class="fa-solid fa-id-card"></i></div><h3 data-en="Personal Website" data-bn="ব্যক্তিগত ওয়েবসাইট">Personal Website</h3><p data-en="My own bilingual portfolio, built with HTML, CSS and JavaScript." data-bn="HTML, CSS ও JavaScript দিয়ে তৈরি আমার ব্যক্তিগত দ্বিভাষিক ওয়েবসাইট।">My own bilingual portfolio, built with HTML, CSS and JavaScript.</p><div class="tag-list"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><p style="margin-top:16px"><a class="btn" href="https://github.com/abubokkor-codes" target="_blank" rel="noopener"> <i class="fa-brands fa-github"></i> GitHub</a></p></article>
-      <article class="card"><div class="card-icon"><i class="fa-solid fa-code"></i></div><h3 data-en="More projects coming" data-bn="আরও প্রজেক্ট আসছে">More projects coming</h3><p data-en="This space is ready for my next website or coding experiment." data-bn="পরবর্তী ওয়েবসাইট বা কোডিং পরীক্ষার জন্য এই জায়গাটি রাখা হয়েছে।">This space is ready for my next website or coding experiment.</p><div class="tag-list"><span class="tag" data-en="In progress" data-bn="চলমান">In progress</span></div></article>
-      <article class="card"><div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div><h3 data-en="Ideas in progress" data-bn="নতুন ভাবনা">Ideas in progress</h3><p data-en="Small ideas that may become useful projects as I learn more." data-bn="শেখার সঙ্গে সঙ্গে ছোট ছোট ধারণাকে কাজে রূপ দেওয়ার পরিকল্পনা।">Small ideas that may become useful projects as I learn more.</p><div class="tag-list"><span class="tag">Learning</span><span class="tag">Creating</span></div></article>
-    </div>
-    <div class="project-note" data-en="Tip: replace the sample project cards with links to your actual public repositories when they are ready." data-bn="পরামর্শ: নতুন প্রজেক্ট তৈরি হলে এই নমুনা কার্ডগুলোর জায়গায় সেগুলোর Public GitHub repository link যোগ করবে।">Tip: replace the sample project cards with links to your actual public repositories when they are ready.</div>
-  </div></section>
-  <section id="exploring"><div class="wrap">
-    <div class="section-head">
-      <div class="kicker" data-en="THE NEXT CHAPTER" data-bn="নতুন অধ্যায়">THE NEXT CHAPTER</div>
-      <h2 data-en="What I'm exploring" data-bn="এখন যা শিখছি ও ঘুরে দেখছি">What I'm exploring</h2>
-      <p class="section-desc" data-en="A few areas I'm curious about right now. This is a learning list, not a claim of expertise." data-bn="বর্তমানে যেসব বিষয়ে আগ্রহ নিয়ে শিখছি, তার কয়েকটি। এগুলো শেখার ক্ষেত্র—দক্ষতার দাবি নয়।">A few areas I'm curious about right now. This is a learning list, not a claim of expertise.</p>
-    </div>
-    <div class="explore-grid">
-      <article class="explore-card"><div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div><h3 data-en="Web development" data-bn="ওয়েব ডেভেলপমেন্ট">Web development</h3><p class="section-desc" data-en="Learning how websites work, from clean HTML to responsive layouts and useful JavaScript." data-bn="HTML, responsive design ও দরকারি JavaScript দিয়ে ওয়েবসাইট কীভাবে তৈরি হয়, তা শেখা।">Learning how websites work, from clean HTML to responsive layouts and useful JavaScript.</p><div class="interest-list"><span class="interest">HTML</span><span class="interest">CSS</span><span class="interest">JavaScript</span></div></article>
-      <article class="explore-card"><div class="card-icon"><i class="fa-solid fa-atom"></i></div><h3 data-en="Science & technology" data-bn="বিজ্ঞান ও প্রযুক্তি">Science & technology</h3><p class="section-desc" data-en="Building a stronger foundation in science and understanding the technology around me." data-bn="বিজ্ঞানের ভিত্তি মজবুত করা এবং চারপাশের প্রযুক্তি সম্পর্কে আরও জানা।">Building a stronger foundation in science and understanding the technology around me.</p><div class="interest-list"><span class="interest" data-en="Science" data-bn="বিজ্ঞান">Science</span><span class="interest">ICT</span><span class="interest" data-en="AI tools" data-bn="AI টুলস">AI tools</span></div></article>
-      <article class="explore-card"><div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3 data-en="Creative interests" data-bn="সৃজনশীল আগ্রহ">Creative interests</h3><p class="section-desc" data-en="Enjoying music, visual ideas and finding fresh ways to express creativity." data-bn="গান, ভিজ্যুয়াল আইডিয়া এবং সৃজনশীলতা প্রকাশের নতুন উপায় উপভোগ করা।">Enjoying music, visual ideas and finding fresh ways to express creativity.</p><div class="interest-list"><span class="interest" data-en="Music" data-bn="গান">Music</span><span class="interest" data-en="Photography" data-bn="ফটোগ্রাফি">Photography</span><span class="interest" data-en="Design" data-bn="ডিজাইন">Design</span></div></article>
-    </div>
-  </div></section>
-  <section id="mindset"><div class="wrap">
-    <div class="section-head">
-      <div class="kicker" data-en="A LITTLE ABOUT MY APPROACH" data-bn="আমার ভাবনার ধরন">A LITTLE ABOUT MY APPROACH</div>
-      <h2 data-en="The mindset behind the work" data-bn="কাজের পেছনের ভাবনা">The mindset behind the work</h2>
-      <p class="section-desc" data-en="Not a list of achievements—just the principles I want to keep growing with." data-bn="এটি অর্জনের তালিকা নয়—যে বিষয়গুলো ধরে রেখে সামনে এগোতে চাই, সেগুলো।">Not a list of achievements—just the principles I want to keep growing with.</p>
-    </div>
-    <div class="values-grid">
-      <div class="value-item"><strong><i class="fa-regular fa-compass" style="color:var(--accent);margin-right:7px"></i><span data-en="Stay curious" data-bn="কৌতূহলী থাকা">Stay curious</span></strong><span data-en="Ask questions, explore ideas and keep learning." data-bn="প্রশ্ন করা, নতুন ধারণা খোঁজা এবং শেখা চালিয়ে যাওয়া।">Ask questions, explore ideas and keep learning.</span></div>
-      <div class="value-item"><strong><i class="fa-solid fa-seedling" style="color:var(--accent);margin-right:7px"></i><span data-en="Grow consistently" data-bn="নিয়মিত উন্নতি করা">Grow consistently</span></strong><span data-en="Small steps and steady practice matter." data-bn="ছোট ছোট পদক্ষেপ ও নিয়মিত অনুশীলন গুরুত্বপূর্ণ।">Small steps and steady practice matter.</span></div>
-      <div class="value-item"><strong><i class="fa-regular fa-lightbulb" style="color:var(--accent);margin-right:7px"></i><span data-en="Make useful things" data-bn="কাজের কিছু তৈরি করা">Make useful things</span></strong><span data-en="Turn what I learn into something practical." data-bn="যা শিখি, তা বাস্তব কাজে লাগানোর চেষ্টা করা।">Turn what I learn into something practical.</span></div>
-    </div>
-  </div></section>
-  <section id="gallery"><div class="wrap">
-    <div class="section-head"><div class="kicker" data-en="A FEW MOMENTS" data-bn="কিছু স্মৃতি">A FEW MOMENTS</div><h2 data-en="Gallery" data-bn="ফটো গ্যালারি">Gallery</h2><p class="section-desc" data-en="A small collection of moments worth keeping." data-bn="মনে রাখার মতো কিছু মুহূর্তের ছোট্ট সংগ্রহ।">A small collection of moments worth keeping.</p></div>
-    <div class="gallery">
-      <figure><img src="file_00000000cf2481fab5b3021f1f18a24a.png" alt="Gallery memory one" loading="lazy" onerror="this.parentElement.classList.add('image-missing')"><figcaption data-en="A memorable moment" data-bn="স্মৃতিময় মুহূর্ত">A memorable moment</figcaption></figure>
-      <figure><img src="file_00000000bd5c8211ba47c5d54b871dab.png" alt="Gallery memory two" loading="lazy" onerror="this.parentElement.classList.add('image-missing')"><figcaption data-en="A day to remember" data-bn="মনে রাখার মতো একটি দিন">A day to remember</figcaption></figure>
-      <figure><img src="file_00000000419c8211a5682ddb1293aef6.png" alt="Gallery memory three" loading="lazy" onerror="this.parentElement.classList.add('image-missing')"><figcaption data-en="Little pieces of life" data-bn="জীবনের ছোট ছোট অংশ">Little pieces of life</figcaption></figure>
-    </div>
-  </div></section>
-  <section id="contact"><div class="wrap">
-    <div class="panel contact"><div><div class="kicker" data-en="LET'S CONNECT" data-bn="যোগাযোগ রাখি">LET'S CONNECT</div><h2 data-en="Find me around the web." data-bn="অনলাইনে আমার সঙ্গে যুক্ত হও।">Find me around the web.</h2><p class="section-desc" data-en="For a friendly hello, collaboration or sharing ideas, feel free to reach out." data-bn="কথা বলা, একসঙ্গে কাজ করা কিংবা নতুন ধারণা ভাগ করে নিতে যোগাযোগ করতে পারো।">For a friendly hello, collaboration or sharing ideas, feel free to reach out.</p>
-      <div class="socials">
-        <a class="social" href="https://github.com/abubokkor-codes" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a class="social" href="https://www.facebook.com/abu.bokkor.siddik.2.0/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a class="social" href="https://wa.me/8801831757327" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-        <a class="social" href="https://www.instagram.com/abu_bokkor_siddik_2.0" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a class="social" href="https://www.threads.com/@abu_bokkor_siddik_2.0" target="_blank" rel="noopener" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
-        <a class="social" href="https://t.me/Abu_Bokkor10" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-        <a class="social" href="https://open.spotify.com/user/31l4rzngcydkkvcv4khfzinzlctu" target="_blank" rel="noopener" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
-        <a class="social" href="https://discord.gg/6MZvKMYW" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+  </div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker" data-en="WHAT I'M EXPLORING" data-bn="যা শিখছি">WHAT I'M EXPLORING</div>
+    <h2 data-en="Skills & interests" data-bn="দক্ষতা ও আগ্রহ">Skills & interests</h2>
+    <p class="section-desc"
+       data-en="My current learning areas. This list will grow as I gain experience."
+       data-bn="বর্তমানে যেসব বিষয়ে শিখছি। অভিজ্ঞতার সঙ্গে তালিকাটি আরও সমৃদ্ধ হবে।">
+      My current learning areas. This list will grow as I gain experience.
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-icon"><i class="fa-brands fa-html5"></i></div>
+      <h3 data-en="Web Development" data-bn="ওয়েব ডেভেলপমেন্ট">Web Development</h3>
+      <p data-en="Learning the foundations of building websites."
+         data-bn="ওয়েবসাইট তৈরির প্রাথমিক বিষয়গুলো শিখছি।">
+        Learning the foundations of building websites.
+      </p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
       </div>
-      <button class="copy-site" id="copySiteBtn" type="button"><i class="fa-regular fa-copy"></i><span data-en="Copy website link" data-bn="ওয়েবসাইটের লিংক কপি করো">Copy website link</span></button><span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
-    </div><div class="card-icon" style="width:70px;height:70px;font-size:28px;flex-shrink:0"><i class="fa-regular fa-paper-plane"></i></div></div>
-  </div></section>
+    </article>
+
+    <article class="card">
+      <div class="card-icon"><i class="fa-solid fa-flask"></i></div>
+      <h3 data-en="Science & ICT" data-bn="বিজ্ঞান ও আইসিটি">Science & ICT</h3>
+      <p data-en="Exploring scientific concepts and digital technology."
+         data-bn="বিজ্ঞানের ধারণা ও ডিজিটাল প্রযুক্তি সম্পর্কে জানছি।">
+        Exploring scientific concepts and digital technology.
+      </p>
+      <div class="tags">
+        <span class="tag">Physics</span>
+        <span class="tag">Chemistry</span>
+        <span class="tag">ICT</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <h3 data-en="AI & Productivity" data-bn="AI ও প্রোডাক্টিভিটি">AI & Productivity</h3>
+      <p data-en="Experimenting with AI tools for learning and creativity."
+         data-bn="শেখা ও সৃজনশীল কাজে AI tools ব্যবহার করে দেখছি।">
+        Experimenting with AI tools for learning and creativity.
+      </p>
+      <div class="tags">
+        <span class="tag">AI Tools</span>
+        <span class="tag">MS Office</span>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- JOURNEY -->
+
+<section id="journey">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker" data-en="THE ROAD SO FAR" data-bn="এ পর্যন্ত যাত্রা">THE ROAD SO FAR</div>
+    <h2 data-en="My journey" data-bn="আমার পথচলা">My journey</h2>
+    <p class="section-desc"
+       data-en="A timeline of my learning journey. Future milestones are goals, not completed achievements."
+       data-bn="আমার শেখার যাত্রার সময়রেখা। ভবিষ্যতের ধাপগুলো লক্ষ্য, অর্জিত সাফল্য নয়।">
+      A timeline of my learning journey. Future milestones are goals, not completed achievements.
+    </p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <span class="year">2026</span>
+      <h3 data-en="College & new beginnings" data-bn="কলেজ ও নতুন শুরু">College & new beginnings</h3>
+      <p data-en="Starting the HSC journey and strengthening my foundations in Science and ICT."
+         data-bn="এইচএসসি যাত্রা শুরু এবং বিজ্ঞান ও আইসিটিতে ভিত্তি মজবুত করার চেষ্টা।">
+        Starting the HSC journey and strengthening my foundations in Science and ICT.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="year">2027</span>
+      <h3 data-en="Keep learning and building" data-bn="শেখা ও তৈরি করে যাওয়া">Keep learning and building</h3>
+      <p data-en="A future goal: improve my coding skills and create more projects."
+         data-bn="ভবিষ্যৎ লক্ষ্য: কোডিং দক্ষতা বাড়ানো এবং আরও প্রজেক্ট তৈরি করা।">
+        A future goal: improve my coding skills and create more projects.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="year">2028</span>
+      <h3 data-en="HSC milestone" data-bn="এইচএসসি লক্ষ্য">HSC milestone</h3>
+      <p data-en="A future academic milestone I'm working towards."
+         data-bn="যে শিক্ষাগত লক্ষ্যের দিকে এগিয়ে যাচ্ছি।">
+        A future academic milestone I'm working towards.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker" data-en="THINGS I'VE MADE" data-bn="আমার তৈরি কাজ">THINGS I'VE MADE</div>
+    <h2 data-en="Projects" data-bn="প্রজেক্ট">Projects</h2>
+    <p class="section-desc"
+       data-en="A showcase for experiments and projects. I'll add more as I build them."
+       data-bn="নিজের তৈরি কাজ ও পরীক্ষা-নিরীক্ষার জায়গা। নতুন কিছু তৈরি হলে এখানে যোগ করব।">
+      A showcase for experiments and projects. I'll add more as I build them.
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-icon"><i class="fa-solid fa-id-card"></i></div>
+      <h3 data-en="Personal Website" data-bn="ব্যক্তিগত ওয়েবসাইট">Personal Website</h3>
+      <p data-en="My own bilingual portfolio, built with HTML, CSS and JavaScript."
+         data-bn="HTML, CSS ও JavaScript দিয়ে তৈরি আমার ব্যক্তিগত দ্বিভাষিক ওয়েবসাইট।">
+        My own bilingual portfolio, built with HTML, CSS and JavaScript.
+      </p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+      <p style="margin-top:18px">
+        <a class="btn" href="https://github.com/abubokkor-codes/personal-website" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+      <h3 data-en="More projects coming" data-bn="আরও প্রজেক্ট আসছে">More projects coming</h3>
+      <p data-en="This space is ready for my next website or coding experiment."
+         data-bn="পরবর্তী ওয়েবসাইট বা কোডিং পরীক্ষার জন্য এই জায়গাটি রাখা হয়েছে।">
+        This space is ready for my next website or coding experiment.
+      </p>
+      <div class="tags"><span class="tag">In progress</span></div>
+    </article>
+
+    <article class="card">
+      <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+      <h3 data-en="Ideas in progress" data-bn="নতুন ভাবনা">Ideas in progress</h3>
+      <p data-en="Small ideas that may become useful projects as I learn more."
+         data-bn="শেখার সঙ্গে সঙ্গে ছোট ছোট ধারণাকে কাজে রূপ দেওয়ার পরিকল্পনা।">
+        Small ideas that may become useful projects as I learn more.
+      </p>
+      <div class="tags">
+        <span class="tag">Learning</span>
+        <span class="tag">Creating</span>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- EXPLORING -->
+
+<section id="exploring">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker" data-en="THE NEXT CHAPTER" data-bn="নতুন অধ্যায়">THE NEXT CHAPTER</div>
+    <h2 data-en="What I'm exploring" data-bn="এখন যা শিখছি">What I'm exploring</h2>
+    <p class="section-desc"
+       data-en="A few areas I'm curious about right now."
+       data-bn="বর্তমানে যেসব বিষয়ে আগ্রহ নিয়ে শিখছি, তার কয়েকটি।">
+      A few areas I'm curious about right now.
+    </p>
+  </div>
+
+  <div class="explore-grid">
+
+    <article class="explore-card">
+      <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+      <h3 data-en="Web development" data-bn="ওয়েব ডেভেলপমেন্ট">Web development</h3>
+      <p data-en="Learning how websites work, from HTML to responsive layouts and JavaScript."
+         data-bn="HTML থেকে responsive design ও JavaScript দিয়ে ওয়েবসাইট কীভাবে তৈরি হয়, তা শেখা।">
+        Learning how websites work, from HTML to responsive layouts and JavaScript.
+      </p>
+    </article>
+
+    <article class="explore-card">
+      <div class="card-icon"><i class="fa-solid fa-atom"></i></div>
+      <h3 data-en="Science & technology" data-bn="বিজ্ঞান ও প্রযুক্তি">Science & technology</h3>
+      <p data-en="Building a stronger foundation in science and understanding technology."
+         data-bn="বিজ্ঞানের ভিত্তি মজবুত করা এবং প্রযুক্তি সম্পর্কে আরও জানা।">
+        Building a stronger foundation in science and understanding technology.
+      </p>
+    </article>
+
+    <article class="explore-card">
+      <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <h3 data-en="Creative interests" data-bn="সৃজনশীল আগ্রহ">Creative interests</h3>
+      <p data-en="Enjoying music, visual ideas and finding fresh ways to express creativity."
+         data-bn="গান, ভিজ্যুয়াল আইডিয়া এবং সৃজনশীলতা প্রকাশের নতুন উপায় উপভোগ করা।">
+        Enjoying music, visual ideas and finding fresh ways to express creativity.
+      </p>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker" data-en="A FEW MOMENTS" data-bn="কিছু মুহূর্ত">A FEW MOMENTS</div>
+    <h2 data-en="Gallery" data-bn="গ্যালারি">Gallery</h2>
+    <p class="section-desc"
+       data-en="A little space for photographs and memories."
+       data-bn="ছবি ও স্মৃতি রাখার জন্য ছোট্ট একটি জায়গা।">
+      A little space for photographs and memories.
+    </p>
+  </div>
+
+  <div class="gallery">
+    <article class="gallery-card">
+      <i class="fa-regular fa-image"></i>
+      <h3 data-en="Personal moments" data-bn="ব্যক্তিগত মুহূর্ত">Personal moments</h3>
+      <p data-en="A place for memorable photographs."
+         data-bn="মনে রাখার মতো ছবির জন্য জায়গা।">
+        A place for memorable photographs.
+      </p>
+    </article>
+
+    <article class="gallery-card">
+      <i class="fa-solid fa-camera"></i>
+      <h3 data-en="Photography" data-bn="ফটোগ্রাফি">Photography</h3>
+      <p data-en="Pictures of places, nature and everyday life."
+         data-bn="স্থান, প্রকৃতি ও দৈনন্দিন জীবনের ছবি।">
+        Pictures of places, nature and everyday life.
+      </p>
+    </article>
+
+    <article class="gallery-card">
+      <i class="fa-regular fa-star"></i>
+      <h3 data-en="Favourite memories" data-bn="প্রিয় স্মৃতি">Favourite memories</h3>
+      <p data-en="Moments worth remembering."
+         data-bn="মনে রাখার মতো মুহূর্তগুলো।">
+        Moments worth remembering.
+      </p>
+    </article>
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="wrap">
+
+  <div class="panel">
+    <div class="kicker" data-en="LET'S CONNECT" data-bn="যোগাযোগ রাখি">LET'S CONNECT</div>
+
+    <h2 data-en="Find me around the web."
+        data-bn="অনলাইনে আমার সঙ্গে যুক্ত হও।">
+      Find me around the web.
+    </h2>
+
+    <p class="section-desc"
+       data-en="For a friendly hello, collaboration or sharing ideas, feel free to reach out."
+       data-bn="কথা বলা, একসঙ্গে কাজ করা কিংবা নতুন ধারণা ভাগ করে নিতে যোগাযোগ করতে পারো।">
+      For a friendly hello, collaboration or sharing ideas, feel free to reach out.
+    </p>
+
+    <div class="socials">
+
+      <a class="social" href="https://github.com/abubokkor-codes" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+
+      <a class="social" href="https://www.facebook.com/share/1SFVxHiit6/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+
+      <a class="social" href="https://wa.me/8801831757327" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+
+      <a class="social" href="https://www.instagram.com/abu_bokkor_siddik_2.0" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+
+      <a class="social" href="https://www.threads.com/@abu_bokkor_siddik_2.0" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads">
+        <i class="fa-brands fa-threads"></i>
+      </a>
+
+      <a class="social" href="https://t.me/Abu_Bokkor10" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+        <i class="fa-brands fa-telegram"></i>
+      </a>
+
+      <a class="social" href="https://x.com/i_am_abu_bokkor" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
+
+      <a class="social" href="https://discord.com/users/1209170222230143079" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+        <i class="fa-brands fa-discord"></i>
+      </a>
+
+      <a class="social" href="https://open.spotify.com/user/31l4rzngcydkkvcv4khfzinzlctu" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+        <i class="fa-brands fa-spotify"></i>
+      </a>
+
+    </div>
+
+    <button class="copy-btn" id="copyBtn">
+      <i class="fa-regular fa-copy"></i>
+      <span data-en="Copy website link" data-bn="ওয়েবসাইটের লিংক কপি করো">Copy website link</span>
+    </button>
+
+    <span id="copyStatus" role="status" aria-live="polite"></span>
+  </div>
+
+</div>
+</section>
+
 </main>
-<footer><div class="wrap footer-inner"><span>© <span id="year"></span> Abu Bokkor Siddik</span><span data-en="Made with curiosity & code." data-bn="কৌতূহল ও কোড দিয়ে তৈরি।">Made with curiosity & code.</span></div></footer>
-<button id="topBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> Abu Bokkor Siddik</span>
+    <span data-en="Made with curiosity & code."
+          data-bn="কৌতূহল ও কোড দিয়ে তৈরি।">
+      Made with curiosity & code.
+    </span>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+
+<button id="topBtn" aria-label="Back to top">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
 <script>
-  const langBtn = document.getElementById('langBtn');
-  const themeBtn = document.getElementById('themeBtn');
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileNav = document.getElementById('mobileNav');
-  const pageTitle = {
-    en: 'Abu Bokkor Siddik | Personal Portfolio',
-    bn: 'আবু বক্কর | ব্যক্তিগত ওয়েবসাইট'
-  };
-  let language = 'en';
-  function applyLanguage(nextLanguage) {
-    language = nextLanguage === 'bn' ? 'bn' : 'en';
-    document.documentElement.lang = language;
-    document.body.classList.toggle('bn', language === 'bn');
-    document.querySelectorAll('[data-en][data-bn]').forEach((element) => {
-      element.textContent = element.getAttribute(`data-${language}`);
-    });
-    document.title = pageTitle[language];
-    langBtn.textContent = language === 'en' ? 'বাংলা' : 'English';
-    langBtn.setAttribute('aria-label', language === 'en' ? 'Switch to Bangla' : 'Switch to English');
-    try { localStorage.setItem('portfolio-language', language); } catch (error) {}
-  }
-  try {
-    const savedLanguage = localStorage.getItem('portfolio-language');
-    if (savedLanguage === 'bn' || savedLanguage === 'en') language = savedLanguage;
-  } catch (error) {}
-  applyLanguage(language);
-  langBtn.addEventListener('click', () => applyLanguage(language === 'en' ? 'bn' : 'en'));
-  themeBtn.addEventListener('click', () => {
-    document.body.classList.toggle('dark');
-    const isDark = document.body.classList.contains('dark');
-    themeBtn.innerHTML = isDark
-      ? '<i class="fa-solid fa-sun"></i>'
-      : '<i class="fa-solid fa-moon"></i>';
-    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-    document.querySelector('meta[name="theme-color"]').content = isDark ? '#171d19' : '#f5f1e9';
-    try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (error) {}
+
+/* LANGUAGE SWITCHER */
+
+const langBtn = document.getElementById("langBtn");
+let language = "en";
+
+function setLanguage(lang) {
+  language = lang;
+
+  document.documentElement.lang = lang;
+  document.body.classList.toggle("bn", lang === "bn");
+
+  document.querySelectorAll("[data-en][data-bn]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + lang);
   });
+
+  langBtn.textContent = lang === "en" ? "বাংলা" : "English";
+
+  document.title = lang === "bn"
+    ? "আবু বক্কর সিদ্দিক | ব্যক্তিগত ওয়েবসাইট"
+    : "Abu Bokkor Siddik | Portfolio";
+
   try {
-    if (localStorage.getItem('portfolio-theme') === 'dark') {
-      document.body.classList.add('dark');
-      themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
-      document.querySelector('meta[name="theme-color"]').content = '#171d19';
-    }
-  } catch (error) {}
-  if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', () => {
-      const isOpen = mobileNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-      menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-      menuBtn.innerHTML = isOpen
-        ? '<i class="fa-solid fa-xmark"></i>'
-        : '<i class="fa-solid fa-bars"></i>';
-    });
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.setAttribute('aria-label', 'Open navigation');
-        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-      });
-    });
+    localStorage.setItem("portfolio-language", lang);
+  } catch(e) {}
+}
+
+try {
+  const savedLanguage = localStorage.getItem("portfolio-language");
+
+  if (savedLanguage === "bn" || savedLanguage === "en") {
+    language = savedLanguage;
   }
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const topBtn = document.getElementById('topBtn');
-  const progress = document.getElementById('readingProgress');
-  function updateScrollUI() {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-    progress.style.width = `${percentage}%`;
-    topBtn.style.display = window.scrollY > 450 ? 'block' : 'none';
-  }
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
-  window.addEventListener('resize', updateScrollUI);
-  updateScrollUI();
-  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  const copySiteBtn = document.getElementById('copySiteBtn');
-  const copyStatus = document.getElementById('copyStatus');
-  copySiteBtn.addEventListener('click', async () => {
-    const siteUrl = 'https://abubokkor-codes.github.io/personal-website/';
-    try {
-      await navigator.clipboard.writeText(siteUrl);
-      copyStatus.textContent = language === 'bn' ? 'লিংক কপি হয়েছে!' : 'Link copied!';
-    } catch (error) {
-      copyStatus.textContent = language === 'bn'
-        ? 'লিংক: ' + siteUrl
-        : 'Website: ' + siteUrl;
-    }
+} catch(e) {}
+
+setLanguage(language);
+
+langBtn.addEventListener("click", () => {
+  setLanguage(language === "en" ? "bn" : "en");
+});
+
+
+/* DARK / LIGHT THEME */
+
+const themeBtn = document.getElementById("themeBtn");
+
+function setTheme(theme) {
+  const dark = theme === "dark";
+
+  document.body.classList.toggle("dark", dark);
+
+  themeBtn.innerHTML = dark
+    ? '<i class="fa-solid fa-sun"></i>'
+    : '<i class="fa-solid fa-moon"></i>';
+
+  document.querySelector('meta[name="theme-color"]').content =
+    dark ? "#171d19" : "#f5f1e9";
+
+  try {
+    localStorage.setItem("portfolio-theme", theme);
+  } catch(e) {}
+}
+
+let currentTheme = "dark";
+
+try {
+  currentTheme = localStorage.getItem("portfolio-theme") || "dark";
+} catch(e) {}
+
+setTheme(currentTheme);
+
+themeBtn.addEventListener("click", () => {
+  setTheme(
+    document.body.classList.contains("dark") ? "light" : "dark"
+  );
+});
+
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const mobileNav = document.getElementById("mobileNav");
+
+menuBtn.addEventListener("click", () => {
+  const opened = mobileNav.classList.toggle("open");
+
+  menuBtn.setAttribute("aria-expanded", String(opened));
+
+  menuBtn.innerHTML = opened
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+});
+
+mobileNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mobileNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
   });
+});
+
+
+/* SCROLL PROGRESS */
+
+const progress = document.getElementById("progress");
+const topBtn = document.getElementById("topBtn");
+
+function updateScroll() {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+
+  const percentage = total > 0
+    ? (window.scrollY / total) * 100
+    : 0;
+
+  progress.style.width = percentage + "%";
+
+  topBtn.style.display = window.scrollY > 450
+    ? "flex"
+    : "none";
+}
+
+window.addEventListener("scroll", updateScroll, {passive:true});
+window.addEventListener("resize", updateScroll);
+
+updateScroll();
+
+
+/* BACK TO TOP */
+
+topBtn.addEventListener("click", () => {
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+});
+
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+/* COPY WEBSITE LINK */
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const url = "https://abubokkor-codes.github.io/personal-website/";
+  const status = document.getElementById("copyStatus");
+
+  try {
+    await navigator.clipboard.writeText(url);
+
+    status.textContent = language === "bn"
+      ? "লিংক কপি হয়েছে!"
+      : "Link copied!";
+
+  } catch(error) {
+    status.textContent = url;
+  }
+});
+
 </script>
+
 </body>
 </html>
